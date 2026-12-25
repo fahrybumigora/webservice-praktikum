@@ -6,23 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('provinces', function (Blueprint $table) {
-            $table->id();                           // kolom id primary key
-            $table->string('code', 10)->unique();   // kolom code
-            $table->string('name', 100);            // kolom name
-            $table->timestamps();                   // kolom created_at & updated_at
-            $table->softDeletes();                  // kolom deleted_at
+            $table->id();
+            $table->string('code', 10)->unique();
+            $table->string('name', 50);
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('provinces');

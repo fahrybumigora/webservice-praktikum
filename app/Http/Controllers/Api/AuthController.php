@@ -7,11 +7,10 @@ use App\Http\Requests\LoginRequest;
 use App\Http\Resources\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 class AuthController extends Controller
 {
-    public function login(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request)
     {
         $token = auth('api')->attempt($request->validated());
 
@@ -23,17 +22,17 @@ class AuthController extends Controller
         return $this->tokenResponse($token);
     }
 
-    public function me(Request $request): UserResource
+    public function me(Request $request)
     {
         return new UserResource($request->user());
     }
 
-    public function refresh(): JsonResponse
+    public function refresh()
     {
         return $this->tokenResponse(auth('api')->refresh());
     }
 
-    public function logout(): Response
+    public function logout()
     {
         auth('api')->logout();
 
@@ -44,8 +43,8 @@ class AuthController extends Controller
     {
         return response()->json([
             'access_token' => $token,
-            'token_type' => 'bearer',
-            'expires_in' => auth('api')->factory()->getTTL() * 60,
+            'token_type'   => 'bearer',
+            'expires_in'   => auth('api')->factory()->getTTL() * 60,
         ]);
     }
 }
