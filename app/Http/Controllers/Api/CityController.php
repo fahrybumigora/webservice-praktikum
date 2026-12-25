@@ -46,4 +46,17 @@ class CityController extends Controller
 
         return response()->noContent();
     }
+
+    /** Tugas 3: memulihkan city yang sudah dihapus (soft delete). */
+    public function restore(int $id)
+    {
+        // Hanya mencari di data yang terhapus: ID yang tidak ada atau masih aktif dibalas 404
+        $city = City::onlyTrashed()->findOrFail($id);
+
+        abort_unless($city->province()->exists(), 409, 'Province is deleted.');
+
+        $city->restore();
+
+        return new CityResource($city);
+    }
 }

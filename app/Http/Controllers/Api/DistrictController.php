@@ -44,4 +44,17 @@ class DistrictController extends Controller
 
         return response()->noContent();
     }
+
+    /** Tugas 3: memulihkan district yang sudah dihapus (soft delete). */
+    public function restore(int $id)
+    {
+        // Hanya mencari di data yang terhapus: ID yang tidak ada atau masih aktif dibalas 404
+        $district = District::onlyTrashed()->findOrFail($id);
+
+        abort_unless($district->city()->exists(), 409, 'City is deleted.');
+
+        $district->restore();
+
+        return new DistrictResource($district);
+    }
 }

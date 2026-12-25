@@ -24,7 +24,10 @@ class AppServiceProvider extends ServiceProvider
         // Hanya admin yang boleh menambah, mengubah, dan menghapus province
         Gate::define('manage-provinces', fn (User $user) => $user->isAdmin());
 
-        // Tugas 1-2: hanya admin yang boleh menambah, mengubah, dan menghapus city dan district
-        Gate::define('manage-regions', fn (User $user) => $user->isAdmin());
+        // Tugas 3: admin dan operator boleh menambah, mengubah, dan menghapus city dan district
+        Gate::define('manage-regions', fn (User $user) => $user->isAdmin() || $user->isOperator());
+
+        // Tugas 3: hanya admin yang boleh memulihkan city dan district yang terhapus
+        Gate::define('restore-regions', fn (User $user) => $user->isAdmin());
     }
 }

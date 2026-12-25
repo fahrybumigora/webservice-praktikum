@@ -22,5 +22,13 @@ class UserSeeder extends Seeder
             'password' => 'user123',
             'role'     => 'user',
         ]);
+
+        // Tugas 3
+        User::factory()->create([
+            'name'     => 'Operator',
+            'email'    => 'operator@example.com',
+            'password' => 'operator123',
+            'role'     => 'operator',
+        ]);
     }
 }

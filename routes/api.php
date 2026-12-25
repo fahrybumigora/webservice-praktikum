@@ -26,11 +26,19 @@ Route::middleware('auth:api')->group(function () {
     Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
     Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
 
-    // Hanya admin yang boleh menulis
+    // Province: hanya admin yang boleh menulis
     Route::apiResource('provinces', ProvinceController::class)->except(['index', 'show'])
         ->middleware('can:manage-provinces');
+
+    // City dan District: admin dan operator yang boleh menulis (Tugas 3)
     Route::middleware('can:manage-regions')->group(function () {
         Route::apiResource('cities', CityController::class)->except(['index', 'show']);
         Route::apiResource('districts', DistrictController::class)->except(['index', 'show']);
+    });
+
+    // Memulihkan data yang terhapus: hanya admin (Tugas 3)
+    Route::middleware('can:restore-regions')->group(function () {
+        Route::post('cities/{id}/restore', [CityController::class, 'restore']);
+        Route::post('districts/{id}/restore', [DistrictController::class, 'restore']);
     });
 });
